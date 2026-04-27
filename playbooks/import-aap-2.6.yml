@@ -1,0 +1,11 @@
+---
+- name: Import Configuration to AAP 2.6
+  hosts: localhost
+  connection: local
+  vars_files:
+    - ../vault.yml
+  tasks:
+    - name: Import configuration using dispatch role
+      ansible.builtin.include_role:
+        name: infra.aap_configuration.dispatch
+...

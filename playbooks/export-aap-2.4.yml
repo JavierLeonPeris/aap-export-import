@@ -1,0 +1,16 @@
+---
+- name: Export AAP 2.4 Controller Configuration
+  hosts: localhost
+  connection: local
+  vars:
+    output_path: "./exported_config"
+  vars_files:
+    - ../vault.yml
+  tasks:
+    - name: Export controller configuration to filetree
+      ansible.builtin.include_role:
+        name: infra.controller_configuration.filetree_create
+      vars:
+        controller_api_plugin: ansible.controller
+        organization_filter: "{{ organization_filter | default(omit) }}"
+...

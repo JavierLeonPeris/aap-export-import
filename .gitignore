@@ -1,0 +1,18 @@
+# Ansible vault file with credentials
+vault.yml
+
+# Exported configuration data
+exported_config/
+
+# Ansible retry files
+*.retry
+
+# Vault password file
+.vault_pass
+
+# Python
+*.pyc
+__pycache__/
+
+# macOS
+.DS_Store

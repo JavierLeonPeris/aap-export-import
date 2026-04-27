@@ -1,0 +1,11 @@
+---
+# Collections required for AAP 2.6 import
+collections:
+  - name: infra.aap_configuration
+    version: ">=3.0.0"
+  - name: ansible.controller
+    version: ">=4.7.0,<4.8.0"
+  - name: ansible.platform
+  - name: ansible.hub
+  - name: ansible.eda
+...

@@ -1,0 +1,15 @@
+---
+# AAP 2.4 Source (Export)
+# Update these values with your AAP 2.4 instance details
+controller_hostname: "aap24.example.com"
+controller_username: "admin"
+controller_password: "your_secure_password_here"
+controller_validate_certs: false
+
+# AAP 2.6 Target (Import)
+# Update these values with your AAP 2.6 instance details
+aap_hostname: "aap26.example.com"
+aap_username: "admin"
+aap_password: "your_secure_password_here"
+aap_validate_certs: false
+...

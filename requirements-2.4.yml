@@ -1,0 +1,8 @@
+---
+# Collections required for AAP 2.4 export
+collections:
+  - name: infra.controller_configuration
+    version: ">=2.0.0"
+  - name: ansible.controller
+    version: ">=4.5.0,<4.6.0"
+...
