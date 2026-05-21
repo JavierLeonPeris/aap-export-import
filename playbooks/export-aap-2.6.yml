@@ -1,0 +1,22 @@
+---
+- name: Export 2.6 Configuration
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - ../vault.yml 
+
+  vars:
+    organization_filter: "Ansible Product Demos (APD)"
+    flatten_output: true
+    omit_id: true
+    #export_related_objects: true
+    #secrets_as_variables: true
+    output_path: "./export3"
+  
+  tasks:
+    - name: Import configuration using dispatch role
+      ansible.builtin.import_role:
+        name: infra.aap_configuration_extended.filetree_create
+

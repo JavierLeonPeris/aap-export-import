@@ -1,15 +1,20 @@
 # AAP Configuration Export/Import
 
-This repository provides Ansible playbooks to export configuration from Ansible Automation Platform (AAP) 2.4 and import it into AAP 2.6.
+This repository provides Ansible playbooks to export and import configuration between Ansible Automation Platform (AAP) instances (2.4 and 2.6).
 
 ## Overview
 
 The migration process consists of two main steps:
 
-1. **Export**: Extract controller configuration from AAP 2.4 to YAML files
+1. **Export**: Extract controller configuration from AAP (2.4 or 2.6) to YAML files
 2. **Import**: Apply the configuration to AAP 2.6
 
 The exported configuration includes organizations, projects, inventories, job templates, workflows, and other controller objects.
+
+This repository includes playbooks for:
+- Exporting from AAP 2.4
+- Exporting from AAP 2.6
+- Importing to AAP 2.6
 
 ## Prerequisites
 
@@ -42,6 +47,10 @@ cp vault-example.yml vault.yml
 ansible-vault encrypt vault.yml
 ```
 
+The Automation Controller hostname and a superuser API token are required for AAP 2.4, and the Platform Gateway hostname and 
+a superuser API token are required for AAP 2.6. The `filetree_create` role, which is used to export AAP configuration into 
+YAML files, does not support basic authentication.
+
 ## Configuration
 
 Edit `vault.yml` before encrypting it with the following information:
@@ -62,7 +71,9 @@ Edit `vault.yml` before encrypting it with the following information:
 
 ## Usage
 
-### Step 1: Export from AAP 2.4
+### Step 1: Export Configuration
+
+#### Option A: Export from AAP 2.4
 
 Export all organizations:
 
@@ -74,6 +85,20 @@ Export a specific organization:
 
 ```bash
 ansible-playbook playbooks/export-aap-2.4.yml --ask-vault-pass -e "organization_filter=network"
+```
+
+#### Option B: Export from AAP 2.6
+
+Export all organizations:
+
+```bash
+ansible-playbook playbooks/export-aap-2.6.yml --ask-vault-pass
+```
+
+Export a specific organization:
+
+```bash
+ansible-playbook playbooks/export-aap-2.6.yml --ask-vault-pass -e "organization_filter=network"
 ```
 
 The configuration will be exported to `./exported_config/` directory.
@@ -111,6 +136,18 @@ The import playbook will automatically discover and import all configuration fil
 | `organization_filter` | Organization name to export | all | No (extra var) |
 | `output_path` | Export directory | ./exported_config | No |
 
+### Export Variables (playbooks/export-aap-2.6.yml)
+
+| Variable | Description | Default | Required |
+|----------|-------------|---------|----------|
+| `aap_hostname` | AAP 2.6 hostname | - | Yes (vault) |
+| `aap_username` | Admin username | - | Yes (vault) |
+| `aap_password` | Admin password | - | Yes (vault) |
+| `aap_oauthtoken` | OAuth token (alternative to username/password) | - | No (vault) |
+| `aap_validate_certs` | Validate SSL certificates | false | Yes (vault) |
+| `organization_filter` | Organization name to export | all | No (extra var) |
+| `output_path` | Export directory | ./exported_config | No |
+
 ### Import Variables (playbooks/import-aap-2.6.yml)
 
 | Variable | Description | Default | Required |
@@ -128,13 +165,14 @@ aap-export-import/
 ├── .gitignore                   # Git ignore rules
 ├── ansible.cfg                  # Ansible configuration
 ├── requirements-2.4.yml         # Collections for AAP 2.4 export
-├── requirements-2.6.yml         # Collections for AAP 2.6 import
+├── requirements-2.6.yml         # Collections for AAP 2.6 export/import
 ├── inventory.yml                # Localhost inventory
 ├── vault-example.yml            # Vault template
 ├── vault.yml                    # Your encrypted credentials (git-ignored)
 ├── playbooks/                   # Playbooks directory
-│   ├── export-aap-2.4.yml       # Export playbook
-│   └── import-aap-2.6.yml       # Import playbook
+│   ├── export-aap-2.4.yml       # Export from AAP 2.4
+│   ├── export-aap-2.6.yml       # Export from AAP 2.6
+│   └── import-aap-2.6.yml       # Import to AAP 2.6
 └── exported_config/             # Exported configuration (git-ignored)
 ```
 
